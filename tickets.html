@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Покупка билетов — Музей «ДЕПО»</title>
+  <meta name="description" content="Купить билеты онлайн в Музей компьютерной техники «Депо» в Астрахани. Удобная онлайн-касса с мгновенным получением электронного билета.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       НАВИГАЦИЯ (HEADER)
+       ========================================== -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar" aria-label="Основная навигация">
+        <a href="index.html" class="nav-logo" id="logo-link">
+          <div class="nav-logo-badge" aria-hidden="true">D</div>
+          <span>ДЕПО</span>
+        </a>
+        
+        <div class="nav-links" id="main-nav-links">
+          <a href="index.html">Главная</a>
+          <a href="collection.html">Экспозиция</a>
+          <a href="tickets.html" class="active">Билеты</a>
+          <a href="about.html">О музее</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+
+        <a href="tickets.html" class="nav-cta" id="header-cta-btn">Купить билет</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Открыть мобильное меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ПОЛНОЭКРАННОЕ МОБИЛЬНОЕ МЕНЮ -->
+  <div class="mobile-menu-overlay" id="mobile-menu">
+    <div class="mobile-menu-links">
+      <a href="index.html">Главная</a>
+      <a href="collection.html">Экспозиция</a>
+      <a href="tickets.html" class="active">Билеты</a>
+      <a href="about.html">О музее</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+    <div class="mobile-menu-footer">
+      <div>г. Астрахань, ул. Красная Набережная, 28б</div>
+      <div style="margin-top: 8px;">+7 (953) 308-51-70</div>
+    </div>
+  </div>
+
+  <main class="container" style="margin-top: 60px; margin-bottom: 100px;">
+    <!-- Заголовок страницы -->
+    <div style="margin-bottom: 48px;">
+      <div class="section-label">ЭЛЕКТРОННАЯ КАССА // [PAGE: 03]</div>
+      <h1 class="section-title">Оформление посещения</h1>
+      <p class="section-subtitle">Заполните форму для покупки электронных билетов. Оплата производится в тестовом режиме, билет генерируется сразу на вашем устройстве.</p>
+    </div>
+
+    <!-- Интерактивный интерфейс покупки -->
+    <div class="booking-layout">
+      
+      <!-- Левая колонка: форма заказа -->
+      <div>
+        <div class="booking-form-box tech-cross" id="booking-form-box">
+          <h2 class="form-title mono" style="font-size: 1.1rem; font-weight: 700; border-bottom: var(--grid-line); padding-bottom: 12px; margin-bottom: 24px;">[ ВВОД ДАННЫХ ЗАКАЗА ]</h2>
+          
+          <form id="booking-form">
+            <!-- Выбор типа билета -->
+            <div class="form-group">
+              <label class="form-label" for="ticket-type">Категория билета</label>
+              <select class="form-select" id="ticket-type" name="ticket-type" required>
+                <option value="adult" selected>Взрослый билет — 400 ₽</option>
+                <option value="student">Студенческий билет — 250 ₽</option>
+                <option value="child">Детский билет (до 14 лет) — 150 ₽</option>
+                <option value="family">Семейный билет (2 взрослых + 2 детей) — 1000 ₽</option>
+                <option value="vip">Индивидуальная VIP-экскурсия — 1200 ₽</option>
+              </select>
+            </div>
+
+            <!-- Количество и дата -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ticket-qty">Количество билетов</label>
+                <input class="form-input" type="number" id="ticket-qty" name="ticket-qty" value="1" min="1" max="30" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="visit-date">Дата посещения</label>
+                <input class="form-input" type="date" id="visit-date" name="visit-date" required>
+              </div>
+            </div>
+
+            <!-- Имя и Email -->
+            <div class="form-group">
+              <label class="form-label" for="visitor-name">ФИО посетителя (полностью)</label>
+              <input class="form-input" type="text" id="visitor-name" name="visitor-name" placeholder="Иванов Иван Иванович" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="visitor-email">Адрес электронной почты</label>
+              <input class="form-input" type="email" id="visitor-email" name="visitor-email" placeholder="ivanov@mail.ru" required>
+            </div>
+
+            <!-- Сумма заказа -->
+            <div class="price-summary">
+              <span class="price-summary-label uppercase">ИТОГОВАЯ СУММА К ОПЛАТЕ:</span>
+              <span class="price-summary-val" id="total-price-val">400 ₽</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="submit-booking-btn">Подтвердить и получить билет</button>
+          </form>
+        </div>
+
+        <!-- Сообщение об успешном заказе -->
+        <div class="booking-form-box tech-cross" id="booking-success-box" style="display: none; border-color: var(--primary);">
+          <div style="text-align: center; padding: 20px 0;">
+            <div aria-hidden="true" style="margin-bottom: 24px; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 2px solid var(--primary); color: var(--primary);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h2 class="form-title mono" style="font-size: 1.25rem; color: var(--primary); margin-bottom: 12px; font-weight: 700;">[ БИЛЕТ УСПЕШНО ОФОРМЛЕН ]</h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 32px;">
+              Электронный билет сгенерирован. Вы можете скачать его в формате SVG или распечатать на принтере прямо с этой страницы. Копия билета также направлена на указанный почтовый ящик.
+            </p>
+            <button class="btn btn-secondary" id="booking-reset-btn" style="width: 100%;">Оформить еще один билет</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка: интерактивный билет -->
+      <div>
+        <div class="ticket-preview-panel tech-cross">
+          <div class="blueprint-meta" style="width: 100%; border-bottom: none; margin-bottom: 16px; padding: 0;">
+            <span>TICKET PREVIEW</span>
+            <span>SYSTEM STATE: READY</span>
+          </div>
+
+          <!-- Сюда JS вставит сгенерированный SVG билет -->
+          <div class="ticket-visual-container" id="ticket-visual-container">
+            <!-- Начальное состояние (заглушка) -->
+            <svg class="ticket-svg" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="380" height="460" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="200" y="230" font-family="'Space Mono', monospace" font-size="11" fill="#94a3b8" text-anchor="middle">ЗАПОЛНИТЕ ФОРМУ ЗАКАЗА</text>
+              <text x="200" y="250" font-family="'Space Mono', monospace" font-size="9" fill="#94a3b8" text-anchor="middle">ДЛЯ СБОРКИ ВЕКТОРНОГО БИЛЕТА</text>
+            </svg>
+          </div>
+
+          <!-- Кнопки управления билетом -->
+          <div class="ticket-action-btns">
+            <button class="btn btn-primary" id="download-ticket-btn" style="width: 100%;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Скачать билет (.svg)
+            </button>
+            <button class="btn btn-secondary" id="print-ticket-btn" style="width: 100%;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Распечатать билет
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       ПОДВАЛ (FOOTER)
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Описание музея -->
+        <div>
+          <div class="footer-logo">
+            <div class="nav-logo-badge" style="border-color:#ffffff; color:#ffffff;" aria-hidden="true">D</div>
+            <span>ДЕПО</span>
+          </div>
+          <p class="footer-desc">
+            Музей компьютерной техники «Депо» в Астрахани. Храним, восстанавливаем и исследуем цифровую историю Поволжья.
+          </p>
+          <div class="footer-socials">
+            <a href="https://vk.com" class="social-link" aria-label="Мы в ВКонтакте" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/>
+              </svg>
+            </a>
+            <a href="https://telegram.org" class="social-link" aria-label="Наш Telegram-канал" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Навигация -->
+        <div>
+          <h3 class="footer-col-title">РАЗДЕЛЫ</h3>
+          <div class="footer-links">
+            <a href="index.html">Главная страница</a>
+            <a href="collection.html">Каталог экспозиции</a>
+            <a href="tickets.html">Покупка билетов</a>
+            <a href="about.html">История музея</a>
+            <a href="contacts.html">Контакты музея</a>
+          </div>
+        </div>
+
+        <!-- Информация -->
+        <div>
+          <h3 class="footer-col-title">ИНФОРМАЦИЯ</h3>
+          <div class="footer-links">
+            <a href="about.html#tours">Экскурсии</a>
+            <a href="about.html#lectures">Лекторий</a>
+            <a href="about.html#lab">Мастерская реставрации</a>
+            <a href="contacts.html#feedback">Обратная связь</a>
+          </div>
+        </div>
+
+        <!-- Контакты -->
+        <div>
+          <h3 class="footer-col-title">КОНТАКТЫ</h3>
+          <div class="footer-contacts">
+            
+            <div class="footer-contact-row">
+              <div class="footer-contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="footer-contact-text">
+                г. Астрахань, ул. Красная Набережная, 28б (Креативный кластер «Депо»)
+              </div>
+            </div>
+
+            <div class="footer-contact-row">
+              <div class="footer-contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="footer-contact-text">
+                <a href="tel:89533085170" id="footer-tel">+7 (953) 308-51-70</a>
+              </div>
+            </div>
+
+            <div class="footer-contact-row">
+              <div class="footer-contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+              <div class="footer-contact-text">
+                <a href="mailto:depo_museum@mail.ru" id="footer-email">depo_museum@mail.ru</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Копирайт и политика -->
+      <div class="footer-bottom">
+        <span>© 2026 Музей «ДЕПО». Все права защищены. Лицензия на образовательную деятельность №30-4102.</span>
+        <div class="footer-bottom-links">
+          <a href="#" id="privacy-link">Конфиденциальность</a>
+          <a href="#" id="rules-link">Правила посещения</a>
+        </div>
+      </div>
+      
+    </div>
+  </footer>
+
+  <script>
+    // Устанавливаем минимальную дату заказа билета — сегодня
+    const today = new Date().toISOString().split('T')[0];
+    const visitDateInput = document.getElementById('visit-date');
+    if (visitDateInput) {
+      visitDateInput.min = today;
+      visitDateInput.value = today;
+    }
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>
